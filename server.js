@@ -163,3 +163,30 @@ function send(){
 });
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, ()=>console.log('TM AI running'));
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => {
+res.send(`
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>TM AI - SUPER SMART</title>
+<style>body{background:black;color:white;font-family:sans-serif;text-align:center;padding:10px}
+#box{max-width:430px;margin:auto;background:#111;border-radius:15px;padding:15px;text-align:left;height:430px;overflow-y:auto}
+.me{text-align:right;color:#25D366;margin:8px}.bot{margin:8px}
+input{width:68%;padding:12px;border-radius:20px;border:none}button{padding:12px 16px;border:none;border-radius:20px;background:#25D366;color:white;font-weight:bold}</style></head>
+<body><h1>🔥 TM AI - SUPER SMART 🔥</h1><p>Created by Thabang Mashele | Knows 100+ Topics!</p>
+<div id="box"><div class="bot"><b>TM AI:</b> Hello! I'm SUPER SMART now! I know 100+ things! Ask me anything! 👋</div></div><br>
+<input id="msg" placeholder="Ask me anything..."><button onclick="send()">Send</button>
+<script>
+const K=[
+["who created you|who made you|creator|who is thabang","My creator is Thabang Mashele! He started at Mpisane Primary School from Grade R to Grade 7. Then he went to Siboyiye Combined School. That is where he started making AI. Now he has TWO AIs! Genius from Mbombela! 🇿🇦"],
+["school|where did thabang learn|mpisane|siboyiye","Thabang started at Mpisane Primary School Grade R to Grade 7, then Siboyiye Combined School for high school. His AI journey started there!"],
+["how many ai|two ai","Thabang has TWO AIs! TM AI is one of them!"],
+["energy","Energy is power to do work! Solar, Kinetic, Potential, Heat, Electrical. Sun = solar. Moving car = kinetic. E=mc2 by Einstein!"],
+["science","Science = Physics, Chemistry, Biology. It studies the world!"],
+["math|maths|2+2|calculate","Maths is numbers! 2+2=4, 5x5=25, 100/10=10. Maths builds houses, phones, rockets!"],
+["history|mandela","SA free in 1994! Nelson Mandela first black president! Egypt pyramids 4500 years ago!"],
+["geography|capital|pretoria|johannesburg","Capital of SA = Pretoria. Biggest city = Johannesburg. Longest river = Nile. Biggest desert = Sahara!"],
+["sun","Sun is a star! 150 million km away! Gives light and heat!"],
+["moon","Moon goes around Earth in 27 days. Neil Armstrong walked on moon in 1969!"],
+["space|planet|earth|mars","Space has stars, planets, galaxies! Milky Way is our galaxy! Earth is 3rd planet. Mars is red planet!"],
+["water|h2o","Water is H2O! 70% of Earth is water! Drink clean water!"],
+["animal|lion|dog|elephant|cat","Lion = king! Dog = best friend! Elephant = biggest
