@@ -89,3 +89,24 @@ function send(){
 });
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, ()=>console.log('TM AI running'));
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => {
+res.send(`
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>TM AI</title>
+<style>body{background:black;color:white;font-family:sans-serif;text-align:center;padding:10px}
+#box{max-width:420px;margin:auto;background:#111;border-radius:15px;padding:15px;text-align:left;height:420px;overflow-y:auto}
+.me{text-align:right;color:#25D366;margin:8px}.bot{margin:8px}
+input{width:68%;padding:12px;border-radius:20px;border:none}button{padding:12px 16px;border:none;border-radius:20px;background:#25D366;color:white;font-weight:bold}</style></head>
+<body><h1>🔥 TM AI 🔥</h1><p>Created by Thabang Mashele</p>
+<div id="box"><div class="bot"><b>TM AI:</b> Hello! I'm TM AI! Created by Thabang Mashele! Ask me about my creator! 👋</div></div><br>
+<input id="msg" placeholder="Ask me anything..."><button onclick="send()">Send</button>
+<script>
+function getReply(low){
+ if(low.includes('who created you')||low.includes('who made you')||low.includes('creator')||low.includes('who is thabang')||low.includes('your creator'))
+  return "My creator is Thabang Mashele! He started learning at Mpisane Primary School. He started in Grade R and he shined until Grade 7. After that, he went to Siboyiye Combined School for high school. That is where he started making AI. Now he has two AIs. He is a genius from Mbombela, South Africa! 🇿🇦🔥";
+ if(low.includes('where did thabang learn')||low.includes('where did he study')||low.includes('school'))
+  return "Thabang started at Mpisane Primary School from Grade R to Grade 7. Then he went to Siboyiye Combined School for high school. That is where his AI journey started!";
+ if(low.includes('how many ai')||low.includes('two ai')||low.includes('how many ai does'))
+  return "Thabang has TWO AIs! TM AI is one of them! He is building more! He started making AI at Siboyiye Combined School!";
+ if(low.includes('who are you')) return "I'm TM AI! Created by Thabang Mashele from Mbombela! One
