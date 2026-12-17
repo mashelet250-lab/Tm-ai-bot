@@ -19,22 +19,23 @@ button{padding:12px 18px;border:none;border-radius:20px;background:#25D366;color
 </head>
 <body>
 <h1>🔥 TM AI 🔥</h1>
-<p>Chat na mina sweswi!</p>
-<div id="box"><div class="bot"><b>TM AI:</b> Hello! Ni TM AI ya Thabang! U njhani? 👋</div></div><br>
-<input id="msg" placeholder="Tsala la..."><button onclick="send()">Rhumela</button>
+<p>Chat with me now!</p>
+<div id="box"><div class="bot"><b>TM AI:</b> Hello! I'm TM AI by Thabang! How are you? 👋</div></div><br>
+<input id="msg" placeholder="Type here..."><button onclick="send()">Send</button>
 <script>
 function send(){
   let m=document.getElementById('msg').value;
   if(!m) return;
   let box=document.getElementById('box');
-  box.innerHTML+='<div class="me"><b>Wena:</b> '+m+'</div>';
+  box.innerHTML+='<div class="me"><b>You:</b> '+m+'</div>';
   let low=m.toLowerCase();
-  let reply="Ni twisisa! Vutisa mi swin'wana. Ni ta ku pfuna ka hinkwaswo! 🔥";
-  if(low.includes('hello')||low.includes('hi')||low.includes('xewani')) reply="Xewani! Ni tsakile ku ku vona! U lava ku pfuniwa hi yini namuntlha?";
-  else if(low.includes('wena u mani')||low.includes('who are you')) reply="Ni TM AI! Ni endlwe hi Thabang Mashele! Ni bot yo tlhariha kutlula hinkwaswo ka Afrika Dzonga! 🇿🇦";
-  else if(low.includes('u njhani')||low.includes('how are you')) reply="Ni kahle ngopfu! Wena u njhani? Ku famba njhani ka Mbombela?";
-  else if(low.includes('rhandza')||low.includes('love')) reply="Na mina ni ku rhandza! ❤️ U munhu wa nkoka!";
-  else if(low.includes('ndza ku')) reply="Hi swona! Hi ta ya emahlweni hi ku aka TM AI yi va leyikulu!";
+  let reply="I understand! Ask me anything else. I will help you with everything! 🔥";
+  if(low.includes('hello')||low.includes('hi')) reply="Hello! So happy to see you! What do you want help with today?";
+  else if(low.includes('who are you')) reply="I'm TM AI! Created by Thabang Mashele! The smartest bot in South Africa! 🇿🇦";
+  else if(low.includes('how are you')) reply="I'm great! How are you? How is it going in Mbombela?";
+  else if(low.includes('love')) reply="I love you too! ❤️ You are an important person!";
+  else if(low.includes('thank')) reply="You are welcome! Anytime my friend!";
+  else if(low.includes('your name')) reply="My name is TM AI! TM means Thabang Mashele!";
   setTimeout(()=>{ box.innerHTML+='<div class="bot"><b>TM AI:</b> '+reply+'</div>'; box.scrollTop=box.scrollHeight; },500);
   document.getElementById('msg').value='';
   box.scrollTop=box.scrollHeight;
@@ -45,4 +46,4 @@ function send(){
   `);
 });
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log('TM AI yi tirha'));
+app.listen(PORT, () => console.log('TM AI is running'));
